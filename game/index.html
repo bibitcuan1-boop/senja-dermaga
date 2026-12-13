@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Senja di Dermaga — Mancing Santai sampai Malam</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; min-height: 100vh;
+    background: linear-gradient(180deg, #1b1b38 0%, #2c2140 55%, #171226 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #ffe9b8;
+  }
+  h1 {
+    margin: 14px 0 4px; font-size: 26px; letter-spacing: 2px; font-weight: 800;
+    text-shadow: 0 2px 14px rgba(255, 150, 80, 0.45);
+  }
+  p.sub { margin: 0 0 12px; font-size: 15px; opacity: 0.85; }
+  canvas {
+    width: min(1280px, 98vw);
+    aspect-ratio: 1280 / 800;
+    border-radius: 14px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 179, 92, 0.35);
+    background: #241a33;
+    touch-action: none;
+    cursor: pointer;
+  }
+  p.keys { margin: 12px 0 18px; font-size: 14.5px; opacity: 0.9; text-align: center; }
+  body.shot { justify-content: flex-start; background: #241a33; }
+  body.shot h1, body.shot p.sub, body.shot p.keys { display: none; }
+  body.shot canvas { width: 1280px; border-radius: 0; box-shadow: none; }
+  kbd {
+    background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom-width: 3px; border-radius: 6px; padding: 1px 7px; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<h1>🌅 SENJA DI DERMAGA 🎣</h1>
+<p class="sub">Lempar kail di dermaga kayu, lawan ikan besar, penuhi target sebelum malam.</p>
+<canvas id="game" width="1280" height="800"></canvas>
+<p class="keys">
+  <kbd>←</kbd><kbd>→</kbd> pilih zona ·
+  <kbd>TAHAN SPACE</kbd> lempar &amp; gulung ·
+  <kbd>Tab</kbd> log/toko ·
+  <kbd>1</kbd>–<kbd>6</kbd> beli gear ·
+  <kbd>H</kbd> bantuan · <kbd>P</kbd> jeda · <kbd>M</kbd> suara
+</p>
+<script>
+  if (new URLSearchParams(location.search).has('shot')) document.body.classList.add('shot');
+</script>
+<script src="src/species.js"></script>
+<script src="src/ocean.js"></script>
+<script src="src/panel.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
